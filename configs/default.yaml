@@ -1,0 +1,50 @@
+# Cấu hình mặc định cho mô hình fusion OHLC↔LOB
+
+general:
+  seed: 42
+  device: cuda
+  amp: true  # sử dụng torch.cuda.amp
+  log_dir: runs/default
+  save_dir: checkpoints
+  num_epochs: 10
+  patience: 3  # early stopping based on validation IC
+  batch_size: 32
+  num_workers: 4
+
+dataset:
+  name: cryptolake  # tên dataset mặc định
+  path: null  # sẽ đọc từ dataset_cryptolake.yaml hoặc synthetic nếu null
+  wselob_path: null
+  synthetic: false
+  window_length: 16
+  snapshots_per_minute: 60
+  lob_depth: 20  # số mức giá (bid+ask) được sử dụng
+  features:
+    use_rsi: true
+    use_macd: true
+    use_bipower: true
+  train_start: 2024-01-01
+  train_end: 2024-08-01
+  val_end: 2024-11-01
+  test_end: 2025-01-01
+
+model:
+  embed_dim: 64
+  num_heads: 4
+  ohlc_encoder_layers: 2
+  lob_encoder_layers: 2
+  dropout: 0.1
+  use_contrastive: true
+  temperature: 0.07
+  rank_loss_weight: 0.1
+  contrastive_loss_weight: 0.1
+  mse_loss_weight: 1.0
+  ce_loss_weight: 1.0
+  risk_loss_weight: 0.5
+
+optim:
+  lr: 0.001
+  weight_decay: 1.0e-4
+  scheduler: cosine
+  warmup_steps: 100
+  clip_norm: 1.0

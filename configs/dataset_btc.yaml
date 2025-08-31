@@ -1,0 +1,51 @@
+# Cấu hình cho dataset BTC từ Binance
+
+general:
+  seed: 42
+  device: cuda
+  amp: true
+  log_dir: runs/btc_dataset
+  save_dir: checkpoints
+  num_epochs: 20
+  patience: 5
+  batch_size: 32
+  num_workers: 4
+
+dataset:
+  name: btc_binance
+  ohlc_path: "data/BTC/preprocessed/CANDLES_BINANCE_BTC-USDT_2022-10-01_OHLC.csv"
+  lob_path: "data/BTC/preprocessed/BOOK_BINANCE_BTC-USDT_2022-10-01_LOB.csv"
+  synthetic: false
+  window_length: 16
+  snapshots_per_minute: 60
+  lob_depth: 40  # 40 features từ LOB data
+  features:
+    use_rsi: true
+    use_macd: true
+    use_ema: true
+    use_volume: true
+  train_start: "2022-10-01 00:00:00"
+  train_end: "2022-10-01 12:00:00"  # 12 giờ đầu
+  val_end: "2022-10-01 18:00:00"    # 6 giờ tiếp theo
+  test_end: "2022-10-01 23:59:00"   # 6 giờ cuối
+
+model:
+  embed_dim: 128
+  num_heads: 8
+  ohlc_encoder_layers: 3
+  lob_encoder_layers: 3
+  dropout: 0.1
+  use_contrastive: true
+  temperature: 0.07
+  rank_loss_weight: 0.1
+  contrastive_loss_weight: 0.1
+  mse_loss_weight: 1.0
+  ce_loss_weight: 1.0
+  risk_loss_weight: 0.5
+
+optim:
+  lr: 0.0005
+  weight_decay: 1.0e-4
+  scheduler: cosine
+  warmup_steps: 100
+  clip_norm: 1.0

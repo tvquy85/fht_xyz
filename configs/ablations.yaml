@@ -1,0 +1,48 @@
+# Cấu hình ablation cho các thí nghiệm
+
+ablations:
+  ohlc_only:
+    model:
+      use_contrastive: false
+    dataset:
+      name: cryptolake
+      use_lob: false
+  lob_only:
+    model:
+      use_contrastive: false
+    dataset:
+      name: cryptolake
+      use_ohlc: false
+  no_fusion:
+    model:
+      fusion_disabled: true
+  no_contrastive:
+    model:
+      use_contrastive: false
+  no_rank_loss:
+    model:
+      rank_loss_weight: 0.0
+  snapshot_20:
+    dataset:
+      snapshots_per_minute: 20
+  snapshot_120:
+    dataset:
+      snapshots_per_minute: 120
+  book_depth_10:
+    dataset:
+      lob_depth: 10
+  book_depth_50:
+    dataset:
+      lob_depth: 50
+  regime_volatile:
+    dataset:
+      regime: volatile
+  regime_calm:
+    dataset:
+      regime: calm
+  wselob2017:
+    dataset:
+      name: wselob2017
+  synthetic:
+    dataset:
+      synthetic: true
